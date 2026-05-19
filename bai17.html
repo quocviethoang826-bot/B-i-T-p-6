@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Giỏ Hàng Siêu Xe</title>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(to right, #141e30, #243b55);
+
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cart{
+            width: 380px;
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+
+            text-align: center;
+        }
+
+        h1{
+            margin-bottom: 20px;
+            color: #222;
+            font-size: 28px;
+        }
+
+        .car-image{
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .car-image img{
+            width: 250px;
+            height: 150px;
+
+            object-fit: cover;
+
+            border-radius: 12px;
+        }
+
+        .car-name{
+            font-size: 24px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+        .price{
+            color: red;
+
+            font-size: 22px;
+
+            margin-bottom: 25px;
+        }
+
+        .quantity-box{
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        button{
+            width: 45px;
+            height: 45px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            font-size: 24px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        #minus{
+            background: #dc3545;
+            color: white;
+        }
+
+        #minus:hover{
+            background: #c82333;
+        }
+
+        #plus{
+            background: #28a745;
+            color: white;
+        }
+
+        #plus:hover{
+            background: #218838;
+        }
+
+        #quantity{
+            font-size: 28px;
+
+            font-weight: bold;
+
+            margin: 0 20px;
+        }
+
+        .total h2{
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        #total-price{
+            color: blue;
+
+            font-size: 30px;
+
+            font-weight: bold;
+        }
+
+        .note{
+            margin-top: 20px;
+
+            color: gray;
+
+            font-size: 15px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="cart">
+
+        <h1>GIỎ HÀNG SIÊU XE</h1>
+
+        <!-- Ảnh xe -->
+        <div class="car-image">
+
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200"
+                 alt="Siêu xe">
+
+        </div>
+
+        <!-- Tên xe -->
+        <div class="car-name">
+            Lamborghini Aventador
+        </div>
+
+        <!-- Giá -->
+        <div class="price">
+            Giá: <span id="price">5.000.000.000</span> VNĐ
+        </div>
+
+        <!-- Tăng giảm -->
+        <div class="quantity-box">
+
+            <button id="minus">-</button>
+
+            <span id="quantity">1</span>
+
+            <button id="plus">+</button>
+
+        </div>
+
+        <!-- Tổng tiền -->
+        <div class="total">
+
+            <h2>Tổng Tiền</h2>
+
+            <div id="total-price">
+                5.000.000.000 VNĐ
+            </div>
+
+        </div>
+
+        <div class="note">
+            Không thể giảm nhỏ hơn 1
+        </div>
+
+    </div>
+
+    <script>
+
+        // Giá xe
+        let price = 5000000000;
+
+        // Số lượng ban đầu
+        let quantity = 1;
+
+        // Hàm cập nhật giao diện
+        function updateCart(){
+
+            // Hiển thị số lượng
+            $("#quantity").text(quantity);
+
+            // Tính tổng tiền
+            let total = quantity * price;
+
+            // Hiển thị tổng tiền
+            $("#total-price").text(
+                total.toLocaleString() + " VNĐ"
+            );
+        }
+
+        // Nút tăng
+        $("#plus").click(function(){
+
+            quantity++;
+
+            updateCart();
+        });
+
+        // Nút giảm
+        $("#minus").click(function(){
+
+            if(quantity > 1){
+
+                quantity--;
+
+            }
+            else{
+
+                alert("Số lượng tối thiểu là 1 !");
+            }
+
+            updateCart();
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bài Lab 16 - Bộ Đếm Lượt Tương Tác</title>
+
+    <!-- Thư viện jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #9face6);
+
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container{
+            width: 420px;
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        #count{
+            font-size: 80px;
+            font-weight: bold;
+
+            margin-bottom: 30px;
+
+            transition: 0.3s;
+        }
+
+        .btn-group{
+            margin-bottom: 20px;
+        }
+
+        button{
+            padding: 12px 20px;
+
+            margin: 5px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            font-size: 17px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        #increase{
+            background-color: #28a745;
+            color: white;
+        }
+
+        #increase:hover{
+            background-color: #218838;
+        }
+
+        #decrease{
+            background-color: #dc3545;
+            color: white;
+        }
+
+        #decrease:hover{
+            background-color: #c82333;
+        }
+
+        #reset{
+            background-color: #ffc107;
+            color: black;
+        }
+
+        #reset:hover{
+            background-color: #e0a800;
+        }
+
+        #plus10{
+            background-color: #007bff;
+            color: white;
+        }
+
+        #plus10:hover{
+            background-color: #0069d9;
+        }
+
+        .status{
+            font-size: 18px;
+            font-weight: bold;
+            color: #444;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>BỘ ĐẾM TƯƠNG TÁC</h1>
+
+        <!-- Hiển thị số -->
+        <div id="count">0</div>
+
+        <!-- Các nút -->
+        <div class="btn-group">
+
+            <button id="increase">Tăng +1</button>
+
+            <button id="decrease">Giảm -1</button>
+
+            <button id="plus10">Tăng +10</button>
+
+            <button id="reset">Đặt lại</button>
+
+        </div>
+
+        <!-- Trạng thái -->
+        <div class="status" id="status">
+            Giá trị hiện tại: 0
+        </div>
+
+    </div>
+
+    <script>
+
+        // Biến lưu giá trị đếm
+        let count = 0;
+
+        // Hàm cập nhật giao diện
+        function updateCounter(){
+
+            // Hiển thị số
+            $("#count").text(count);
+
+            // Hiển thị trạng thái
+            $("#status").text("Giá trị hiện tại: " + count);
+
+            // Đổi màu theo giá trị
+            if(count > 0){
+
+                $("#count").css("color","green");
+
+            }
+            else if(count < 0){
+
+                $("#count").css("color","red");
+
+            }
+            else{
+
+                $("#count").css("color","black");
+            }
+        }
+
+        // Nút tăng
+        $("#increase").click(function(){
+
+            count++;
+
+            updateCounter();
+        });
+
+        // Nút giảm
+        $("#decrease").click(function(){
+
+            count--;
+
+            updateCounter();
+        });
+
+        // Nút tăng nhanh +10
+        $("#plus10").click(function(){
+
+            count += 10;
+
+            updateCounter();
+        });
+
+        // Nút đặt lại
+        $("#reset").click(function(){
+
+            count = 0;
+
+            updateCounter();
+        });
+
+    </script>
+
+</body>
+</html>
